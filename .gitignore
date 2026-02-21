@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Optional: node artifacts (if you ever add tooling)
+node_modules/
+dist/

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght,GRAD@18..144,300..700,-200..200&family=Google+Sans+Code:opsz,wght@12..48,300..700&display=swap"
+        rel="stylesheet" />
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="app" aria-label="To-do application">
+        <header class="app__header">
+            <h1 class="app__title google-sans">To-Do List</h1>
+            <p class="app__subtitle google-sans">JavaScript + localStorage</p>
+        </header>
+
+        <section class="card" aria-label="Add a new task">
+            <form id="todoForm" class="form" autocomplete="off">
+                <label class="sr-only" for="todoInput">Task</label>
+                <input id="todoInput" class="form__input google-sans" type="text" placeholder="Add a task…"
+                    maxlength="120" required />
+                <button class="form__btn google-sans" type="submit">Add</button>
+            </form>
+
+            <div class="toolbar" aria-label="Filters and actions">
+                <div class="filters" role="tablist" aria-label="Task filters">
+                    <button class="filter is-active google-sans" type="button" data-filter="all" role="tab"
+                        aria-selected="true">
+                        All
+                    </button>
+                    <button class="filter google-sans" type="button" data-filter="pending" role="tab"
+                        aria-selected="false">
+                        Pending
+                    </button>
+                    <button class="filter google-sans" type="button" data-filter="completed" role="tab"
+                        aria-selected="false">
+                        Completed
+                    </button>
+                </div>
+
+                <div class="meta" aria-label="Task counters">
+                    <span id="countText" class="meta__text google-sans">0 tasks</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" aria-label="Task list">
+            <ul id="todoList" class="list" aria-live="polite" aria-relevant="additions removals"></ul>
+
+            <div id="emptyState" class="empty" hidden>
+                <p class="empty__title google-sans">No tasks here.</p>
+                <p class="empty__hint google-sans">Add your first one above.</p>
+            </div>
+        </section>
+
+        <footer class="app__footer">
+            <small class="google-sans">Built by "Veck, the Dev" • 2026</small>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
